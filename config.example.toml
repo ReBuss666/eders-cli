@@ -1,0 +1,22 @@
+# Example configuration for eders-cli
+# Copy to ~/.config/eders-cli/config.toml or generate interactively via `eders init`
+
+base_url = "https://eders.manas.edu.kg"
+
+[[courses]]
+id = 949
+alias = "alg"
+name = "BIL-211 ALGORITHMS AND DATA STRUCTURES II"
+path = "~/Documents/uni/algorythms_3semester"
+
+[[courses]]
+id = 1234
+alias = "pl3"
+name = "BIL-201 PROGRAMMING LANGUAGES III"
+path = "~/Documents/uni/programminglanguages_3semester"
+
+[[courses]]
+id = 1668
+alias = "circuits"
+name = "BIL-209 ELECTRICAL CIRCUITS"
+path = "~/Documents/uni/devreler_3semester"
