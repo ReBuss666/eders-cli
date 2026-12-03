@@ -27,15 +27,29 @@ class SyncReport:
 
 
 def _classify_resource_subdir(item: ActivityItem, filename: str = "") -> str:
-    own = f"{item.name} {filename}".lower()
-    if any(k in own for k in ("практика", "practica", "practice", "practics", "lab", "лаб")):
-        return "labs"
-    if any(k in own for k in ("тапшырма", "ташырма", "odev", "ödev", "homework", "zadanie")):
+    name_low = item.name.lower()
+    file_low = filename.lower()
+
+    # Check Moodle activity title first (e.g. "16-тапшырма" whose file is named "Lab_12_1.pdf")
+    if any(k in name_low for k in ("тапшырма", "ташырма", "odev", "ödev", "homework", "zadanie")):
         return "homeworks"
+    if any(k in name_low for k in ("практика", "practica", "practice", "practics", "lab", "лаб")):
+        return "labs"
     if any(
-        k in own
+        k in name_low
         for k in ("лекц", "leksiya", "lecture", "сабак", "presentation", "презентация")
-    ) or filename.lower().endswith((".ppt", ".pptx")):
+    ):
+        return "lectures"
+
+    # Fallback to filename
+    if any(k in file_low for k in ("тапшырма", "ташырма", "odev", "ödev", "homework", "zadanie")):
+        return "homeworks"
+    if any(k in file_low for k in ("практика", "practica", "practice", "practics", "lab", "лаб")):
+        return "labs"
+    if any(
+        k in file_low
+        for k in ("лекц", "leksiya", "lecture", "сабак", "presentation", "презентация")
+    ) or file_low.endswith((".ppt", ".pptx")):
         return "lectures"
     return "materials"
 
